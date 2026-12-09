@@ -230,6 +230,12 @@
                     </a>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
+                    <a href="{% url 'te_jb_routes' te.id %}" class="action-pill-btn accent-violet">
+                        <div class="action-icon-circle" style="color: #8b5cf6;"><i class="bi bi-signpost-split"></i></div>
+                        <span class="fw-800 text-slate-700 extra-small">JB Route Management</span>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
                     <a href="{% url 'bulk_upload' %}?te={{ te.id }}" class="action-pill-btn accent-slate">
                         <div class="action-icon-circle" style="color: #64748b;"><i class="bi bi-cloud-arrow-up"></i></div>
                         <span class="fw-800 text-slate-700 extra-small">Bulk Import</span>
