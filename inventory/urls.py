@@ -54,6 +54,7 @@ urlpatterns = [
     # LIU URLs
     path('te/<int:te_id>/liu-setup/', views.te_liu_setup, name='te_liu_setup'),
     path('te/<int:te_id>/jb-routes/', views.te_jb_routes, name='te_jb_routes'),
+    path('jb/routes/', views.jb_routes_index, name='jb_routes_index'),
     path('liu/', views.LIUListView.as_view(), name='liu_list'),
     path('liu/add/', views.LIUCreateView.as_view(), name='liu_create'),
     path('liu/<int:pk>/edit/', views.LIUUpdateView.as_view(), name='liu_edit'),

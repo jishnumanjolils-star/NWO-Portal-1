@@ -420,6 +420,18 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a href="{% url 'jb_list' %}" class="nav-link-custom {% if '/jb/' in request.path and 'routes' not in request.path %}active{% endif %}">
+                        <i class="bi bi-box-seam"></i>
+                        <span>Junction Boxes</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'jb_routes_index' %}" class="nav-link-custom {% if request.resolver_match.url_name == 'jb_routes_index' or request.resolver_match.url_name == 'te_jb_routes' %}active{% endif %}">
+                        <i class="bi bi-signpost-split"></i>
+                        <span>JB Route Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a href="#btsSubmenu" data-bs-toggle="collapse" aria-expanded="{% if 'bts' in request.path %}true{% else %}false{% endif %}" class="nav-link-custom d-flex justify-content-between align-items-center {% if 'bts' in request.path %}active{% endif %}" style="cursor: pointer;">
                         <span class="d-flex align-items-center gap-3">
                             <i class="bi bi-broadcast-pin"></i>

@@ -150,6 +150,19 @@ def change_password(request):
 
 
 @login_required
+def jb_routes_index(request):
+    exchanges = TelephoneExchange.objects.all()
+    profile = getattr(request.user, "profile", None)
+    if not request.user.is_superuser and profile and profile.division_id:
+        exchanges = exchanges.filter(nwo_id=profile.division_id)
+
+    exchanges = exchanges.select_related("nwo").annotate(
+        jb_count=Count("junction_boxes")
+    ).order_by("nwo__name", "name")
+    return render(request, "inventory/jb_routes_index.html", {"exchanges": exchanges})
+
+
+@login_required
 def te_jb_routes(request, te_id):
     te = get_object_or_404(TelephoneExchange, id=te_id)
     if not request.user.is_superuser and hasattr(request.user, "profile") and getattr(request.user.profile, "division_id", None):
