@@ -50,7 +50,14 @@
                                 <span class="badge bg-warning text-dark">Overhead</span>
                             {% endif %}
                         </td>
-                        <td>{{ jb.te.name|upper }}</td>
+                        <td>
+                            {% if jb.te %}
+                                <div>{{ jb.te.name|upper }}</div>
+                                <a class="small" href="{% url 'te_jb_routes' jb.te_id %}">View routes</a>
+                            {% else %}
+                                <span class="text-muted">No TE assigned</span>
+                            {% endif %}
+                        </td>
                         <td>
                             {% if jb.fiber_entering %}
                                 {% for fiber in jb.fiber_entering|split:", " %}
